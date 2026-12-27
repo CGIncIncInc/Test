@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CGI — Chris Garrigues Inc.</title><meta name="description" content="Essays, practical tools, experiments and creative work by Chris Garrigues."><style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#142f30;font:16px/1.55 Arial,sans-serif}main,header,footer{width:89%;max-width:1290px;margin:auto}a,button{color:inherit;text-decoration:none;cursor:pointer}button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0}header,nav,.row,footer,.brand,.actions{display:flex;align-items:center;gap:26px}header,footer,.row{justify-content:space-between}header{height:96px;border-bottom:1px solid #18353544}.brand{gap:15px;font: bold 49px Georgia;letter-spacing:-4px}.brand small{font: bold 10px/1.3 Arial;letter-spacing:1.6px;text-transform:uppercase;border-left:1px solid #14343566;padding-left:14px}nav{gap:clamp(20px,3vw,50px);font-size:15px}nav a:hover,nav a.active,.link:hover,h3:hover{color:#a63818}.btn,.pill{display:inline-flex;align-items:center;justify-content:center;gap:19px;border:1px solid;border-radius:40px;padding:12px 23px;font-size:15px;font-weight:500}.solid,.pill.active,.btn:hover,.pill:hover{color:white;background:#153d3b;border-color:#153d3b}.solid:hover{background:#295856}.arrow{font-size:20px;line-height:1}#toggle{display:none}.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(44px,5vw,85px) 0}.hero canvas{width:105%;margin-left:-3%}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.02;letter-spacing:-.05em;margin:0}h1{font-size:clamp(54px,6.45vw,96px)}em{color:#b74723}.intro{max-width:485px;font-size:clamp(17px,1.4vw,21px);margin:24px 0 29px;color:#344a47}.actions{gap:14px;flex-wrap:wrap}.label{font:bold 11px/1.5 Arial;letter-spacing:1.85px;text-transform:uppercase;color:#993b1c}.hero .label{display:flex;align-items:center;gap:12px;margin-bottom:22px}.label i{display:inline-block;width:30px;height:1px;background:currentColor}.work{border-top:1px solid #15353555;padding:37px 0 65px}h2{font-size:clamp(37px,3.6vw,58px)}.pill{font-size:14px;padding:6px 17px;border-color:#17383548}.filters{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 2.4%;margin-top:31px}.card canvas{display:block;width:100%;margin-bottom:18px;border-radius:5px}.card:hover h3{color:#a63818}.card:hover canvas{filter:saturate(1.3)}h3{font-size:clamp(26px,2.3vw,36px);letter-spacing:-.035em;margin:9px 0 12px;line-height:1.1}.card p{margin:0;color:#445651}.call{padding:55px 5%;background:#e2e9df}.call p{margin:15px 0 0}.page{padding:65px 0;min-height:60vh}.page h1{margin:14px 0 28px;font-size:clamp(48px,6vw,86px)}.reading{max-width:760px;margin:auto}.reading p{font:21px/1.6 Georgia}.reading canvas{width:100%}.reading h2{font-size:34px;margin-top:35px}.reading .actions{margin-top:35px}footer{padding:42px 0;font-size:14px;flex-wrap:wrap}footer span{margin-right:auto}.link{text-decoration:underline;text-underline-offset:5px}input,select,textarea{background:#fffdf8;padding:12px;border:1px solid #8d9992;border-radius:6px;max-width:100%}textarea,label{display:block;width:100%;margin:10px 0 20px}textarea{min-height:105px}.note{font:14px/1.5 Arial!important;color:#55645f}.badge{background:#f0eadd;padding:12px 17px;font-size:14px;margin:20px 0}.page .row{flex-wrap:wrap}.page input{flex:1;min-width:160px}.card video,.card audio,video,audio{width:100%}
+@media(max-width:950px){.row{flex-wrap:wrap}.hero .btn{padding:11px 15px;font-size:14px;gap:8px}.brand small{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){header{height:74px;gap:15px}.brand{font-size:38px;margin-right:auto}header .btn{padding:8px 14px;font-size:14px;gap:8px}#toggle{display:block;font-size:24px}nav{display:none;position:absolute;z-index:2;top:74px;left:0;background:#faf8f1;width:100%;padding:24px 6%;border-bottom:1px solid}nav.open{display:flex;flex-direction:column;align-items:start}.hero{display:flex;flex-direction:column;align-items:start;gap:24px;padding:42px 0 25px}.hero canvas{width:100%;margin:auto;max-width:480px}.hero h1{font-size:clamp(49px,11.6vw,74px)}.hero .label{font-size:10px;margin-bottom:18px}.intro{margin:18px 0 22px}.grid{grid-template-columns:1fr;gap:34px}.pill{padding:6px 11px;font-size:13px}.filters{gap:5px}.row{gap:17px}.work,.page{padding:32px 0}.call{padding:33px 6%}footer{gap:20px}.reading p{font-size:19px}.actions{gap:9px}}
+</style></head><body>
+<header><a class="brand" href="#home" aria-label="Chris Garrigues Inc. home">CGI<small>Chris<br>Garrigues Inc.</small></a><nav id="nav"></nav><a class="btn" href="#connect">Let's connect <span class="arrow">↗</span></a><button id="toggle" aria-label="Menu" aria-expanded="false">☰</button></header>
+<main id="main" tabindex="-1"></main><footer><span>© Chris Garrigues Inc. · Private prototype · Sample content</span><a class="link" href="#letters">Subscribe to letters</a><a href="#about">About</a><a href="#connect">Contact ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s), main=$('#main'), sections=['Ideas','Solutions','Lab','Studio','About'],nav=$('nav')
+function draw(el){
+let k=el.dataset.art,c=el.getContext('2d'),H=k=='land'?510:315,w=600,seed=127,r=()=>((seed=seed*16807%2147483647)/2147483647)
+el.width=w*2;el.height=H*2;c.scale(2,2)
+let ink='#123d3e',rust='#d65b31',cream='#fbf6e7',pi=Math.PI
+function path(points,col,width=1,fill=false){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.lineWidth=width;c.strokeStyle=c.fillStyle=col;fill?c.fill():c.stroke()}
+function circle(x,y,a,col,b=0){c.beginPath();c.arc(x,y,a,0,2*pi);c.fillStyle=c.strokeStyle=col;c.lineWidth=b||1;b?c.stroke():c.fill()}
+function star(x,y,a,col){path([[x,y-a],[x+a*.16,y-a*.17],[x+a*.73,y],[x+a*.16,y+a*.16],[x,y+a],[x-a*.16,y+a*.16],[x-a*.73,y],[x-a*.16,y-a*.17]],col,1,true)}
+function disk(x,y,a){circle(x,y,a,rust);for(let i=0;i<4800;i++){let u=r()*2-1,v=r()*2-1;if(u*u+v*v<1)circle(x+u*a,y+v*a,r()*.95,'#ffebbc50')}}
+if(k=='land'){
+let x=310,y=265;circle(x,y,219,'#8e9385',.8);c.setLineDash([2,5]);circle(x,y,236,ink,.75);c.setLineDash([])
+for(let i=0;i<138;i++){let t=i*2*pi/138,a=113+r()*7,b=195+r()*21;path([a,b].map(d=>[x+d*Math.cos(t),y+d*Math.sin(t)]),'#ae9469',.55)}
+disk(x,229,94)
+for(let [a,b,s] of [[92,133,14],[502,80,20],[527,119,6],[111,89,5],[309,28,15],[553,194,8]])star(a,b,s,ink)
+for(let [a,b,s] of [[168,163,17],[196,144,12],[224,172,9],[138,151,7]]){c.beginPath();c.moveTo(a-s,b-4);c.quadraticCurveTo(a-4,b-5,a,b+3);c.quadraticCurveTo(a+6,b-7,a+s,b-8);c.quadraticCurveTo(a+9,b-6,a,b+7);c.fillStyle=ink;c.fill()}
+c.save();c.beginPath();c.moveTo(0,180);c.lineTo(600,180);c.lineTo(600,391);c.quadraticCurveTo(300,613,0,391);c.clip()
+for(let j=0;j<6;j++){
+let col=['#b7c7b8','#8ea99c','#598780','#386965','#20504f','#0d3538'][j],points=[],z=0
+for(let i=0;i<=600;i++){z=.91*z+(r()-.5)*(j<3?7:3);let a=281+32*j-90*Math.pow(Math.abs(i-300)/300,1.25)+27*Math.sin(i*.013+j*2.7)+9*Math.cos(i*.029+j*3)+z;points.push([i,a])}
+path([...points,[600,520],[0,520]],col,1,true)
+for(let n=1;n<48;n++)path(points.map(([i,a])=>[i,a+n*3.2+Math.sin(i/24+n*.12)*n*.4]),'#f5eaca77',.65)
+if(j>=3)for(let i=2;i<599;i+=2){let a=points[i][1],h=(.15+r())*(j==5?93:33)*Math.pow(Math.abs(i-300)/300,2);path([[i,a-h],[i,a+4]],col,1.3);for(let m=0;m<h;m+=1.2){let b=(.08+r()*.17)*m;path([[i-b,a-h+m+3],[i,a-h+m-2],[i+b*r()*1.4,a-h+m+3]],col,1.7)}}
+}
+c.restore()
+}else{
+c.fillStyle=({eye:'#edc398',bridge:'#9cbdc2',plant:'#c1cbb0',record:'#dd9470',orbit:'#ccd1c6',waves:'#b6b4ca',steps:'#e4c993',moon:'#abc7c0'})[k];c.fillRect(0,0,w,H)
+if(k=='eye'){for(let i=0;i<90;i++){let a=i*pi/45;path([110,160+r()*110].map(d=>[300+1.5*d*Math.cos(a),158+d*Math.sin(a)]),ink,.85)}for(let n=0;n<11;n++){let p=[];for(let i=0;i<=360;i++)p.push([120+i,158-(82+n*2)*Math.sin(i*pi/360)]);path([...p,...p.reverse().map(([x,y])=>[x,316-y])],n==0?cream:ink,1,!n)}circle(300,158,81,ink);circle(300,158,66,rust);circle(300,158,40,ink);star(322,136,21,cream)}
+else if(k=='bridge'){disk(406,105,63);for(let i=0;i<30;i++){path([[0,240+i*3],[600,171+i*3]],ink,.7)}for(let i=-1;i<3;i++){let x=i*260+35;c.fillStyle=ink;c.fillRect(x,94,260,230);c.beginPath();c.arc(x+130,238,111,pi,2*pi);c.lineTo(x+241,320);c.lineTo(x+19,320);c.fillStyle='#9cbdc2';c.fill();for(let j=0;j<6;j++){c.beginPath();c.arc(x+130,238,113+3*j,pi,2*pi);c.strokeStyle=cream;c.stroke()}}path([[0,87],[600,87]],ink,3);for(let i=0;i<600;i+=10)path([[i,87],[i,96]],ink)}
+else if(k=='plant'){circle(300,162,125,ink,.8);circle(300,162,139,ink,.5);disk(365,99,42);for(let i=0;i<40;i++)path(Array.from({length:151},(_,a)=>[4*a,250+i*3+19*Math.sin(a/17+i/11)]),ink,1.4);path([[298,260],[298,120]],ink,4);for(let [a,b,d] of [[298,177,-1],[298,228,1],[298,128,1]]){for(let i=0;i<42;i++)path(Array.from({length:51},(_,t)=>[a+d*t*2,b-1.45*t+(i-21)*1.5*Math.sin(t*pi/50)]),i==21?cream:ink,1.6)}}
+else if(k=='record'){circle(300,160,146,ink);for(let i=60;i<145;i+=4)circle(300,160,i,'#ffffff55',.6);circle(300,160,54,cream);circle(300,160,7,ink)}
+else{disk(300,139,92);for(let i=0;i<55;i++)path(Array.from({length:151},(_,a)=>[4*a,173+i*3+35*Math.sin(a/(k=='waves'?6:19)+i/14)]),ink,1.35);star(445,75,23,cream)}
+}
+for(let i=0;i<40000;i++){let x=r()*600,y=r()*H;if(k=='land'&&Math.hypot(x-310,y-275)>220)continue;c.fillStyle=r()>.5?'#13353317':'#ffffee33';c.fillRect(x,y,r()*1.6,r()*1.7)}
+}
+const items=[
+['mirrors','Ideas','Exploration','Cognitive mirrors','How can we see our own thinking when we’re using it to do the looking?','eye',[
+'An eyeball can’t get a good look at itself. Give it a mirror, though, and we’re in business.',
+'I’ve been wondering what counts as a mirror for the mind. A friend can tell me how I sounded in an argument. A recording can tell me what I actually said. A note I wrote yesterday can tell me how sure I was that I’d finish something today.',
+'Each reflection leaves something out. My friend has a stake in the argument. The recording misses what I meant. Yesterday’s note was written by a wildly optimistic man.',
+'Here’s an experiment I’m trying. Before a decision, write down what you expect to happen and why. Give it a date. Come back on that date and read the note before you explain the outcome to yourself. How much did you remember correctly?'],'attention'],
+['bridge','Solutions','Free tool','Session Bridge','Leave a note for your future self and pick up a project right where you left off.','bridge',[
+'For anyone who spends the first twenty minutes of a work session figuring out what happened last time. Fill this in before you stop. Save the plain-text note alongside your project and open it first when you return.'],'session'],
+['attention','Lab','Proposed experiment','This Better Be Good','Can a single question change what we give our attention to?','plant',[
+'I can sit down to look up one guitar chord and come back forty minutes later with strong opinions about microphones. I’d like to keep the discoveries and have a little more say in when I go wandering.',
+'For three mornings, before opening a feed, write one sentence finishing “I’m here to find…” When you close it, jot down what you actually found, how long you spent, and whether you’d choose that trade again.',
+'The open question is whether that pause helps us choose more deliberately while still leaving room for a wonderful surprise. No results yet.'],'nutrition'],
+['morning','Studio','Lyric sketch','Early Morning Me','A song taking shape in the quiet before the rest of my brain wakes up.','record',[
+'Early morning me knows what to do.\nHe leaves a little list beside my shoe.\nBy noon I’ve got a better plan or two.\nBy five I’m looking for the other shoe.',
+'I hear the first verse almost spoken, like somebody trying to get a thought down before the house wakes up. The drums can come in when the distractions do.'],'mirrors'],
+['session','Solutions','Proposed paid service','Untangle a problem','Bring one stubborn problem. Leave with a small experiment you can run.','steps',[
+'For independent creators with a project that keeps getting bigger and a next step that keeps getting harder to see.',
+'In a 45-minute working session, we’ll identify the decision holding things up, compare a few options and agree on one action you can take this week. I’ll write up a one-page summary. We can use AI to explore alternatives if you choose.',
+'Illustrative pilot price of $75 per session. This offer is still in development. Booking and payment are disabled.'],'bridge'],
+['nutrition','Ideas','Framework','Information nutrition','A quick way to decide what deserves a place in your daily reading.','waves',[
+'If I kept a receipt for everything I gave my attention to yesterday, what would I be glad I bought?',
+'Try writing down the last five things you watched or read. Beside each one, name what you got out of it. A better question counts. So does a good laugh.',
+'Now mark anything you’d gladly make time for tomorrow. Pick one recurring source that didn’t earn that mark and skip it for a week. See what takes its place. I’m particularly interested in what happens if that space stays empty.'],'attention'],
+['unknowable','Ideas','Essay','The right to remain unknowable','What parts of a creative life need to stay private?','moon',[
+'I need to be unobserved so I can make something worth observing.',
+'The first draft of a song is a peculiar thing. I’ll sing a word I don’t mean because I like the vowel. I’ll argue a position in a notebook just to see where it breaks. If every scrap can become evidence of who I am, I start editing before I’ve had an idea.',
+'That’s the cost of observation I keep coming back to. We can lose the freedom to rehearse a thought long before anyone actually judges it.',
+'I want a corner of my creative life where an idea can be wrong, ridiculous, even embarrassing, and disappear without an audience. Then I want to choose what leaves the room.'],'morning'],
+['mud','Ideas','Seed','Optimized for what?','A question for anyone trying to build a better brain.','orbit',[
+'Suppose I got very good at focusing. Would I notice the funny thing my kid just said from the next room?',
+'Before I spend another week trying to improve my attention, I want to name a few things I’d like to stay distractible for.'],'mirrors']]
+const art=k=>'<canvas aria-hidden="true" data-art="'+k+'"></canvas>',btn=(href,title,solid=true)=>'<a class="btn '+(solid?'solid':'')+'" href="#'+href+'">'+title+' <span class="arrow">↗</span></a>'
+const cards=list=>list.map(([id,s,t,title,desc,k])=>'<a class="card" href="#'+id+'">'+art(k)+'<div class="label">'+s+' &nbsp; / &nbsp; '+t+'</div><h3>'+title+'</h3><p>'+desc+'</p></a>').join('')||'<p>No matches. Try a different word or format.</p>'
+function paint(){document.querySelectorAll('canvas').forEach(draw)}
+function grid(list){$('.grid').innerHTML=cards(list);document.querySelectorAll('.grid canvas').forEach(draw)}
+const call='<section class="call row"><div><h2>What are you wrestling with?</h2><p>Tell me about a problem you wish someone would solve.</p></div>'+btn('connect','Tell me about it')+'</section>'
+function home(){
+main.innerHTML='<section class="hero"><div><div class="label"><i></i> Chris Garrigues Inc.</div><h1>What if we<br>could make<br>things <em>better?</em></h1><p class="intro">I’m Chris Garrigues. I explore ideas, build useful tools, and make music. Sometimes all three before breakfast.</p><div class="actions">'+btn('ideas','Explore ideas')+btn('solutions','Find a solution',false)+'</div></div>'+art('land')+'</section><section class="work"><div class="row"><h2>Selected work</h2><div class="filters">'+['All',...sections.slice(0,4)].map((s,i)=>'<button class="pill '+(!i?'active':'')+'" aria-pressed="'+(!i)+'">'+s+'</button>').join('')+'</div></div><div class="grid">'+cards(items.slice(0,6))+'</div></section>'+call
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pill').forEach(n=>{n.classList.toggle('active',n===b);n.setAttribute('aria-pressed',n===b)});grid(b.textContent=='All'?items.slice(0,6):items.filter(i=>i[1]==b.textContent))})
+}
+function collection(s){
+main.innerHTML='<section class="page"><div class="label">Chris Garrigues Inc. / '+s+'</div><h1>'+({Ideas:'Things worth thinking about.',Solutions:'Useful things.',Lab:'Inside the lab.',Studio:'From the studio.'})[s]+'</h1><div class="row"><input type="search" aria-label="Search '+s+'" placeholder="Search '+s.toLowerCase()+' by topic or title…">'+(s=='Ideas'?'<select aria-label="Filter by format"><option value="">All formats</option><option>Seed</option><option>Exploration</option><option>Essay</option><option>Framework</option></select>':'')+'</div><div class="grid" aria-live="polite"></div></section>'+call
+function filter(){grid(items.filter(i=>i[1]==s&&(!main.querySelector('select')?.value||i[2]==$('select').value)&&i.join(' ').toLowerCase().includes($('input').value.trim().toLowerCase())))}
+$('input').oninput=filter;if($('select'))$('select').onchange=filter;filter()
+}
+const fields=names=>names.map(n=>'<label>'+n+'<textarea required></textarea></label>').join('')
+function form(bridge,reason){
+return '<form>'+(bridge?'':'<div class="badge">Draft only. Nothing is sent or stored by this page.</div><label>What brings you here? &nbsp;<select>'+['Suggest a problem','Hire Chris','Collaborate','Test a prototype','Request a product','General inquiry'].map(t=>'<option '+(reason==t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>')+fields(bridge?['What am I trying to finish?','Where did I leave off? Include a file or link.','What’s the first thing to do next?']:['What would you like to explore together?'])+'<button class="btn solid">Download '+(bridge?'my bridge':'draft')+' ↓</button><div role="status"></div></form>'
+}
+function render(){
+let id=location.hash.slice(1)||'home',item=items.find(i=>i[0]==id),s=sections.find(n=>n.toLowerCase()==id)
+nav.className='';$('#toggle').setAttribute('aria-expanded',false);nav.innerHTML=['Home',...sections].map(t=>'<a href="#'+t.toLowerCase()+'" class="'+(t.toLowerCase()==id||t==item?.[1]?'active':'')+'">'+t+'</a>').join('')
+document.title=(item?.[3]||s||({letters:'Letters',connect:'Connect'})[id]||'CGI')+' — Chris Garrigues Inc.'
+let body=''
+if(item){
+let [key,cat,type,title,desc,k,paras,related,media]=item
+body='<a class="label" href="#'+cat.toLowerCase()+'">← '+cat+'</a> &nbsp; / &nbsp; '+type+'<h1>'+title+'</h1>'+(id=='bridge'?'':art(k))+(media?'<'+media.type+' controls src="'+media.src+'"></'+media.type+'>':'')+paras.map(p=>'<p>'+p.replaceAll('\n','<br>')+'</p>').join('')+(key=='bridge'?form(true):'')+'<div class="actions">'+btn(cat=='Solutions'?'hire':cat=='Lab'?'test':'connect',cat=='Solutions'?'Ask about a session':cat=='Lab'?'Express interest':'Share a thought')+'<a class="link" href="#'+related+'">Related · '+items.find(i=>i[0]==related)[3]+' →</a></div>'
+}else if(s=='About')body='<div class="label">About CGI</div><h1>Hi, I’m Chris.</h1><p>I’m a songwriter, a problem solver and what I like to call an idea farmer. I live near Austin, Texas. I collect questions, try things out, and turn the useful discoveries into tools other people can use.</p><h2>We serve ourselves by serving others.</h2><p>That’s the business I want to build. Some work will be free to take and adapt. When I charge for something, I want you to know what you’ll get, what it costs and what I’m still figuring out.</p><h2>Now</h2><p>I’m exploring how to choose what gets my attention, how to come back to unfinished work and how to get a song out of my head and into the world.</p><p class="note">This private prototype contains AI-assisted sample writing and proposed offers. It uses no analytics, tracking or external services.</p>'+btn('connect','Start a conversation')
+else if(['connect','test','hire'].includes(id))body='<div class="label">Connect</div><h1>What are you wrestling with?</h1><p>Bring me a stubborn problem, a half-formed idea or something you wish existed.</p>'+form(false,id=='test'?'Test a prototype':id=='hire'?'Hire Chris':'')+'<p><a class="link" href="#letters">Interested in occasional letters?</a></p>'
+else if(id=='letters')body='<div class="label">Letters from CGI</div><h1>Occasional correspondence.</h1><p>A question I can’t shake, something useful to try, and a little music when there’s a song ready.</p><div class="badge">Subscriptions are closed in this prototype. No email addresses are collected.</div>'+btn('ideas','Read the latest ideas')
+if(body){main.innerHTML='<article class="page reading">'+body+'</article>';paint()}else if(s)collection(s);else{home();paint()}
+if($('form'))$('form').onsubmit=e=>{e.preventDefault();let content=[$('select')?.value,...[...document.querySelectorAll('label textarea')].map(t=>t.parentElement.firstChild.textContent+'\n'+t.value)].filter(Boolean).join('\n\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain'}));a.download=id=='bridge'?'Session-Bridge.txt':'CGI-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('[role=status]').textContent='Download requested. Nothing was sent.'}
+scrollTo(0,0);main.focus({preventScroll:true});main.style.outline='none'
+}
+$('#toggle').onclick=()=>$('#toggle').setAttribute('aria-expanded',nav.classList.toggle('open'));nav.onclick=()=>{nav.className='';$('#toggle').setAttribute('aria-expanded',false)};window.onhashchange=render;render()
+</script></body></html>
